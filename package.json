@@ -2,6 +2,27 @@
 	"name": "md-web-clipper",
 	"version": "1.2.0",
 	"description": "Save the readable part of a web page as a Markdown file (with images) or copy it to the clipboard.",
+	"keywords": [
+		"markdown",
+		"web-clipper",
+		"browser-extension",
+		"chrome-extension",
+		"firefox-extension",
+		"manifest-v3",
+		"html-to-markdown",
+		"defuddle",
+		"obsidian"
+	],
+	"homepage": "https://github.com/lmoroz/md-web-clipper#readme",
+	"bugs": {
+		"url": "https://github.com/lmoroz/md-web-clipper/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/lmoroz/md-web-clipper.git"
+	},
+	"license": "MIT",
+	"author": "Larisa Moroz",
 	"private": true,
 	"scripts": {
 		"build": "node build.mjs",

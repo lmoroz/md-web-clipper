@@ -1,92 +1,104 @@
 # MD Web Clipper
 
-Браузерное расширение: сохраняет содержательную часть веб-страницы как
-Markdown-файл (вместе с картинками) или копирует markdown в буфер обмена.
-Извлечением занимается движок [Defuddle](https://github.com/kepano/defuddle).
+**English** · [Русский](README.ru.md)
 
-Особенности:
+[![Release](https://img.shields.io/github/v/release/lmoroz/md-web-clipper)](https://github.com/lmoroz/md-web-clipper/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/lmoroz/md-web-clipper)](LICENSE)
 
-1. Чистый markdown без frontmatter/properties.
-2. Кнопки: **Save to «папка»** (в ранее выбранную папку), **Save to another folder** и **Copy to clipboard**.
-3. Картинки сохраняются в подпапку `«Имя_файла»_files/` рядом с md-файлом,
-   ссылки в md — относительные (галочка в попапе, можно отключить).
-4. Заголовки вида `### 4\. Header` не экранируются → `### 4. Header`.
-5. Подчёркивания не экранируются: `story_book`, а не `story\_book`.
-6. Title страницы всегда ставится первым H1 (`# Заголовок`) документа.
-7. Корректно обрабатывает Яндекс Вики и Яндекс Трекер: сложные таблицы,
-   внутренние якорные ссылки, авторы и даты комментариев, закрытые
-   картинки-аттачи.
+A browser extension for Chrome, Edge, Brave and Firefox that saves the readable part of a web page as a clean Markdown file, with its images downloaded next to it.
 
-## Установка в Chrome / Edge / Brave
+You get a self-contained result: `Page title.md` plus a `Page title_files/` folder, linked by relative paths.
+It keeps working when the original page changes or disappears, and it opens as is in Obsidian, VS Code, Typora or any other Markdown editor.
 
-1. Скачать `md-web-clipper-chrome-vX.Y.Z.zip` со страницы
-   [Releases](../../releases) и распаковать в постоянную папку
-   (браузер будет читать расширение из неё — не удалять и не перемещать).
-2. Открыть `chrome://extensions` (в Edge — `edge://extensions`).
-3. Включить **«Режим разработчика»** (переключатель в правом верхнем углу).
-4. Нажать **«Загрузить распакованное расширение»** и выбрать распакованную
-   папку.
+Content extraction is powered by [Defuddle](https://github.com/kepano/defuddle).
 
-Обновление: скачать новый zip, распаковать в ту же папку поверх старой,
-на `chrome://extensions` нажать ⟳ на карточке расширения.
+> The popup UI is currently in Russian.
+> Button labels are in English, and the workflow is the same three buttons described below.
 
-## Установка в Firefox
+## Features
 
-Firefox не даёт установить неподписанное расширение насовсем, поэтому два
-варианта:
+- **Clean Markdown.** No frontmatter or properties block to delete by hand.
+- **Local images.** Images go into `<name>_files/` next to the `.md` file, with relative links. You can turn this off in the popup.
+- **Save straight to a folder.** Pick a folder once, and every next page is one click away. No detour through Downloads.
+- **Video and audio.** Media from the page can be saved too. Files are streamed to disk with progress, so large videos never sit in memory.
+- **Copy to clipboard.** Copies the Markdown with absolute URLs, ready to paste anywhere.
+- **Preview before saving.** Both the file name and the Markdown are editable in the popup.
+- **No over-escaping.** `### 4. Header` and `story_book` stay as written.
+- **Page title as H1.** The title always becomes the first heading of the document.
+- **Hard pages handled.** Jira issues keep their description, comments, attachments and mentions. Yandex Wiki and Yandex Tracker keep complex tables, anchor links, comment authors and dates, and private image attachments.
+- **Update notices.** The popup tells you when a new release is out and shows what changed.
 
-**Временно (обычный Firefox):** `about:debugging#/runtime/this-firefox` →
-**«Загрузить временное дополнение…»** → выбрать
-`md-web-clipper-firefox-vX.Y.Z.zip` (распаковывать не нужно). Расширение
-живёт до перезапуска браузера.
+## Install in Chrome, Edge or Brave
 
-**Постоянно (Firefox Developer Edition, Nightly или ESR):**
+1. Download `md-web-clipper-chrome-vX.Y.Z.zip` from [Releases](https://github.com/lmoroz/md-web-clipper/releases) and unpack it into a permanent folder. The browser loads the extension from there, so do not delete or move it.
+2. Open `chrome://extensions` (`edge://extensions` in Edge).
+3. Turn on **Developer mode** in the top right corner.
+4. Click **Load unpacked** and select the unpacked folder.
 
-1. В `about:config` поставить `xpinstall.signatures.required` = `false`.
-2. Переименовать zip в `.xpi` и открыть его в Firefox (`about:addons` →
-   шестерёнка → «Установить дополнение из файла…»).
+To update, unpack the new zip over the same folder and click ⟳ on the extension card in `chrome://extensions`.
 
-Примечание: в Firefox нет File System Access API, поэтому файлы уходят в
-папку «Загрузки» (`Имя.md` + `Имя_files/`), без выбора папки.
+## Install in Firefox
 
-## Использование
+Firefox does not allow permanent installation of unsigned extensions, so there are two options.
 
-Открыть страницу → кликнуть иконку расширения. В попапе: имя файла
-(редактируемое), предпросмотр markdown (тоже редактируемый), галочка
-«Скачивать картинки» и кнопки сохранения.
-Save to another folder (при первом запуске — Save to folder…) открывает маленькое окно, которое просит выбрать папку на диске и пишет туда `Имя.md` + `Имя_files/img-01.png…` одним действием, без «Загрузок».
-Папка запоминается, и в попапе появляется большая кнопка **Save to «папка»**: она сохраняет сразу в эту папку (после перезапуска браузера нужен один клик «Выбрать папку и сохранить», потому что разрешение Chrome сбрасывает).
-Сменить папку — кнопка Save to another folder.
+**Temporary, any Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and select `md-web-clipper-firefox-vX.Y.Z.zip` without unpacking it.
+The extension stays until the browser restarts.
 
-Видео и аудио со страницы остаются на своём месте как HTML-теги `<video src>` / `<audio src>`.
-Если на странице они есть, в попапе появляется галочка «Скачивать видео» с числом файлов и суммарным размером, состояние галочки запоминается.
-При сохранении файлы потоково пишутся в `Имя_files/vid-01.mp4…`, без загрузки в память, а окно сохранения показывает прогресс в мегабайтах.
-Ссылка в markdown становится относительной только для реально сохранённого файла, иначе остаётся исходный URL.
-HLS/DASH-потоки (`.m3u8`, `blob:`) сохранить нельзя, они остаются ссылками.
-Видео рендерится там, где просмотрщик понимает HTML `<video>` (VS Code, Typora и т.п.).
+**Permanent, Firefox Developer Edition, Nightly or ESR:**
 
-Copy to clipboard копирует markdown с исходными (абсолютными) ссылками
-на картинки и видео.
+1. Set `xpinstall.signatures.required` to `false` in `about:config`.
+2. Rename the zip to `.xpi` and open it in Firefox via `about:addons` → gear icon → **Install Add-on From File…**.
 
-Там, где выбор папки недоступен (Firefox, Brave со строгими настройками),
-файлы автоматически скачиваются в «Загрузки».
+Firefox has no File System Access API, so files are saved to the Downloads folder as `Name.md` plus `Name_files/`.
 
-## Сборка из исходников
+## Usage
+
+Open a page and click the extension icon.
+The popup shows an editable file name, an editable Markdown preview, an image download checkbox and the save buttons.
+
+- **Save to folder…** opens a small window that asks for a folder and writes `Name.md` and `Name_files/img-01.png…` there in one go. After the first save this button reads **Save to another folder** and lets you change the folder.
+- **Save to «folder»** appears once a folder is remembered and saves straight into it. After a browser restart Chrome needs one more click to grant access again.
+- **Copy to clipboard** copies the Markdown with absolute links to images and videos.
+
+When the page has video or audio, a checkbox with the file count and total size appears.
+Saved media files become relative links in the Markdown, and anything that was not saved keeps its original URL.
+HLS and DASH streams (`.m3u8`, `blob:`) cannot be saved and stay as links.
+
+Where folder selection is unavailable, such as Firefox or Brave with strict settings, files go to Downloads automatically.
+
+## Privacy
+
+The extension gets access only to the active tab and only after you click its icon (`activeTab`).
+It sends nothing to third-party servers.
+There are two kinds of network requests:
+
+- images and media are downloaded from the URLs the page itself links to;
+- the GitHub Releases API is checked at most once every 6 hours to show available updates.
+
+There is no analytics or telemetry.
+The remembered folder is stored locally in IndexedDB, and settings live in the extension's `localStorage`.
+
+## Build from source
 
 ```bash
 npm install
-npm run build      # esbuild → dist/ (Chrome) и dist-firefox/ (Firefox)
+npm run build      # esbuild → dist/ (Chrome) and dist-firefox/ (Firefox)
 npm run package    # + release/md-web-clipper-{chrome,firefox}-vX.Y.Z.zip
 ```
 
-Версия берётся из `package.json` и при сборке подставляется в манифесты
-обоих вариантов. Firefox-сборка отличается только блоком
-`browser_specific_settings.gecko` в манифесте.
+The version comes from `package.json` and is injected into both manifests at build time.
+The Firefox build differs only by the `browser_specific_settings.gecko` block in its manifest.
 
-Исходники: `src/content.js` (извлечение + конвертация, инжектится в
-страницу), `src/popup.js` (кнопки, скачивание картинок),
-`src/save.js` (окно записи файлов, потоковое скачивание видео), `src/links.js` (переписывание ссылок), `src/manifest.json` (MV3).
+Source layout:
 
-Технические детали: `defuddle/full` — предсобранный бандл со встроенным
-Turndown, поэтому лишнее экранирование убирается пост-обработкой markdown
-(функция `fixEscaping` в `content.js`), код-блоки при этом не затрагиваются.
+- `src/content.js`: extraction and conversion, injected into the page;
+- `src/popup.js`: popup buttons and image downloads;
+- `src/save.js`: the save window and streamed media downloads;
+- `src/links.js`: link rewriting;
+- `src/manifest.json`: the MV3 manifest.
+
+`defuddle/full` is a prebuilt bundle with Turndown inside, so extra escaping is removed by post-processing the Markdown (`fixEscaping` in `content.js`) without touching code blocks.
+
+## License
+
+[MIT](LICENSE).
