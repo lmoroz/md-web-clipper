@@ -355,12 +355,13 @@ function jiraComments(doc, feed) {
 	for (const item of feed.querySelectorAll('[data-testid^="comment-base-item-"]')) {
 		const header = item.querySelector('[data-testid$="-header"]');
 		const body = item.querySelector('[data-testid$="-body"]');
-		const h3 = header && header.querySelector('h3');
+		// h3 for top-level comments, h4 for replies in a thread.
+		const author = header && header.querySelector('h1, h2, h3, h4, h5, h6');
 		const time = item.querySelector('[data-testid="issue-timestamp.relative-time"]');
 		const p = doc.createElement('p');
 		const strong = doc.createElement('strong');
 		const i = doc.createElement('i');
-		i.textContent = normSpace(h3 ? h3.textContent : '');
+		i.textContent = normSpace(author ? author.textContent : '');
 		strong.append(i);
 		if (time) strong.append(' ' + normSpace(time.textContent));
 		p.append(strong);
@@ -430,6 +431,11 @@ function keepJiraIssue(doc) {
 	for (const b of column.querySelectorAll('button[data-testid="user-profile-card-trigger-wrapper"]')) {
 		b.replaceWith(...b.childNodes);
 	}
+	// Smart-link favicons go before jiraComments() strips data-testid from
+	// comment bodies, otherwise they survive there as ![](favicon.ico).
+	for (const icon of column.querySelectorAll('[data-testid="inline-card-icon-and-title-image"]')) {
+		icon.remove();
+	}
 	for (const m of column.querySelectorAll('[data-node-type="mediaInline"]')) {
 		const code = doc.createElement('code');
 		code.textContent = m.getAttribute('data-file-name') || normSpace(m.textContent);
@@ -460,7 +466,6 @@ function keepJiraIssue(doc) {
 		'[data-testid$="foundation-content.foundation-content-wrapper"], ' +
 		'[data-testid="issue-view-base.content.add-work-items.child-items-prompt.container"], ' +
 		'[data-testid^="ai-agent-sessions."], ' +
-		'[data-testid="inline-card-icon-and-title-image"], ' +
 		'[data-testid$="attachment.heading.badge"], ' +
 		'button'
 	)) {
@@ -578,10 +583,16 @@ function prepareDoc() {
 	// span.inline-comment-marker). Defuddle's PARTIAL_SELECTORS '-comment\b'
 	// treats them as clutter and drops the wrapped text ("Код HTTP 22" instead
 	// of 422). Unwrap them so only the marker goes, not the text.
+	// A bare data-comment-id is not specific to inline markers: Jira puts it on
+	// the whole comment container (span[data-testid^=comment-base-item-] with
+	// divs inside), and unwrapping that one made keepJiraIssue() find no
+	// comments and drop the feed. Inline markers hold phrasing content only.
 	for (const el of doc.querySelectorAll(
 		'span.inline-comment, span.inline-comment-marker, ' +
 		'span[data-comment-id], mark[data-comment-id]'
 	)) {
+		if (!el.matches('.inline-comment, .inline-comment-marker') &&
+			el.querySelector('div, p, ul, ol, table, section, article, blockquote, pre, h1, h2, h3, h4, h5, h6')) continue;
 		el.replaceWith(...el.childNodes);
 	}
 	keepTrackerComments(doc);
